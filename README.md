@@ -2,6 +2,18 @@
 
 **开机用 AU05，关机自动切回 Mac 内置麦克风。** 接收器不用拔，音频输出、Fn 口述和 Fn + Shift 翻译保持不变。
 
+## 为什么做这个工具？
+
+话筒关机后，插在 Mac 上的 USB 接收器仍然在线，macOS 可能继续把 AU05 作为默认输入。下次按 Fn 听写或开会时，应用就可能收不到声音。这个工具省去了每次手动切换麦克风的麻烦。
+
+## 它是怎么工作的？
+
+开关检测采用**事件驱动**，无需轮询话筒状态。接收器通过独立的 USB HID 接口主动上报事件。程序根据[事件的类型、顺序和时间间隔](src/LinkEvents.h)识别开机或关机，再通过 [Core Audio](src/InputDevice.c) 切换默认输入。
+
+如果接收器不可用，后台每 5 秒尝试重连。若你手动选择了第三只麦克风，程序会保留你的选择。
+
+## 适用硬件
+
 <p align="center">
   <img src="https://docs.ulanzistudio.com/assets/au05-01.CSS5wgOl.png" width="10%" alt="优篮子 Vibe Key AU05 月光银正面">
   <img src="https://www.ulanzi.com/cdn/shop/files/au05-dualmode-dongle-v2-20261227.jpg?v=1798421704&amp;width=800" width="37%" alt="AU05 通过 USB-C 接收器连接电脑，旋钮灯常亮表示已连接">
